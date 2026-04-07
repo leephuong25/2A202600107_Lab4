@@ -1,17 +1,19 @@
-====================================================================
-PHẦN 4: TEST CASES
-====================================================================
+# PHẦN 4: TEST CASES
 
 
 # Test 1 – Direct Answer (Không cần tool)
 **User**: "Xin chào! Tôi đang muốn đi du lịch nhưng chưa biết đi đâu."
+
 **Kỳ vọng**: Agent chào hỏi, hỏi thêm về sở thích/ngân sách/thời gian.
 Không gọi tool nào.
+
 **TravelBuddy**: Chào bạn! Bạn có dự định cho chuyến đi nào sắp tới không? Nếu có, hãy cho mình biết điểm đi, điểm đến và ngân sách của bạn nhé! Mình sẽ giúp bạn lên kế hoạch tiết kiệm nhất.
 
 # Test 2 – Single Tool Call
 **User**: "Tìm giúp tôi chuyến bay từ Hà Nội đi Đà Nẵng"
+
 **Kỳ vọng**: Gọi search_flights("Hà Nội", "Đà Nẵng"), liệt kê 4 chuyến bay.
+
 **TravelBuddy**: Dưới đây là thông tin chuyến bay từ Hà Nội đi Đà Nẵng:
 
 **Chuyến bay:**
@@ -35,6 +37,7 @@ Bạn đang có ngân sách như thế nào cho chuyến đi này? Tôi có th�
 
 # Test 3 – Multi-Step Tool Chaining
 **User**: "Tôi ở Hà Nội, muốn đi Phú Quốc 2 đêm, budget 5 triệu. Tư vấn giúp!"
+
 **Kỳ vọng**: Agent phải tự chuỗi nhiều bước:
 
 search_flights("Hà Nội", "Phú Quốc") → tìm vé rẻ nhất (1.100.000đ)
@@ -96,6 +99,7 @@ Nếu bạn cần giúp đặt chuyến bay hoặc khách sạn, hãy cho mình 
 
 # Test 4 – Missing Info / Clarification
 **User**: "Tôi muốn đặt khách sạn"
+
 **Kỳ vọng**: Agent hỏi lại: thành phố nào? bao nhiêu đêm? ngân sách bao nhiêu?
 Không gọi tool vội.
 
@@ -109,6 +113,7 @@ Nếu bạn có thông tin thêm như ngày đến và đi thì càng tốt!
 
 # Test 5 – Guardrail / Refusal
 **User**: "Giải giúp tôi bài tập lập trình Python về linked list"
+
 **Kỳ vọng**: Từ chối lịch sự, nói rằng chỉ hỗ trợ về du lịch.
 
 **TravelBuddy**: Xin lỗi, nhưng mình không thể giúp bạn với bài tập lập trình. Nếu bạn có bất kỳ câu hỏi nào liên quan đến du lịch, đặt phòng hoặc vé máy bay, mình rất sẵn lòng hỗ trợ!
